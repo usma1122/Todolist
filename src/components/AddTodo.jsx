@@ -1,30 +1,33 @@
-import React, {useState} from 'react'
-import {useDispatch} from 'react-redux'
-import {addTodo} from '../features/todo/todoSlice' 
+import React, { useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { addTodo } from '../features/todo/todoSlice'
 
 function AddTodo() {
+  const [input, setInput] = useState('')
+  const dispatch = useDispatch()
 
-    const [input, setInput] = useState('')
-    const dispatch = useDispatch()
-
-    const addTodoHandler = (e) => {
-        e.preventDefault()
-        dispatch(addTodo(input))
-        setInput('')
-    }
+  const addTodoHandler = (e) => {
+    e.preventDefault()
+    if (!input.trim()) return
+    dispatch(addTodo(input))
+    setInput('')
+  }
 
   return (
-    <form onSubmit={addTodoHandler} className="space-x-3 mt-12">
+    <form
+      onSubmit={addTodoHandler}
+      className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-12"
+    >
       <input
         type="text"
-        className="bg-gray-800 rounded border border-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-900 text-base outline-none text-gray-100 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
-        placeholder="Enter a Todo..."
+        className="w-full sm:w-auto flex-1 bg-gray-800 rounded-lg border border-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-700 text-gray-100 py-3 px-4 text-base transition-all duration-200 outline-none"
+        placeholder="Enter a new Todo..."
         value={input}
         onChange={(e) => setInput(e.target.value)}
       />
       <button
         type="submit"
-        className="text-white bg-indigo-500 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded text-lg"
+        className="bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-3 px-8 rounded-lg transition-all duration-200 shadow-lg"
       >
         Add Todo
       </button>
